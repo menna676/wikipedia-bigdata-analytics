@@ -104,6 +104,28 @@ def show_trending(batch_df, batch_id):
         "edits"
     )
 
+    # Save top 10 pages for Grafana
+    rows = unique_pages.orderBy(
+        col("edits").desc()
+    ).limit(10).collect()
+
+    filepath = "data/dashboard/trending_summary.csv"
+    temp_path = filepath + ".tmp"
+
+    with open(temp_path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["page", "edits"])
+
+        for row in rows:
+            title = row["title"].removeprefix("Category:")
+
+            if len(title) > 50:
+                title = title[:47] + "..."
+
+            writer.writerow([title, row["edits"]])
+
+    os.replace(temp_path, filepath)
+
 
 # 6. UNUSUAL EDITING ACTIVITY
 anomalies = trending.filter(col("edits") >= 5)
