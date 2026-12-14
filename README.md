@@ -53,7 +53,6 @@ flowchart TD
 | Apache Kafka | Real-time event streaming |
 | Apache Spark | Stream processing and batch analytics |
 | Hadoop HDFS | Distributed historical data storage |
-| Streamlit | Real-time analytics dashboard |
 | Grafana | Interactive analytics visualization |
 | Pandas | Data manipulation |
 | Plotly | Interactive charts |
